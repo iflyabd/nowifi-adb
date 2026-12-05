@@ -72,6 +72,21 @@ adb devices
 adb shell
 ```
 
+### Find the current connection details
+
+1. Keep Wireless debugging on, with **No-WiFi mode** and **Fixed port** turned on.
+2. In a root shell on the phone, run:
+
+   ```sh
+   su -c 'getprop service.adb.tls.port'
+   su -c 'getprop service.adb.tcp.port'
+   ```
+
+   - `service.adb.tls.port` is the real TLS port that `adbd` is listening on.
+   - `service.adb.tcp.port` should be `5555` if Fixed port is active.
+
+3. Check the IP address shown on the Wireless debugging screen.
+
 Notes:
 
 - The port changes whenever `adbd` restarts — always read the current one from
@@ -102,11 +117,11 @@ against late boot events (adbd restarts, network flips). Otherwise boot stays cl
 3. Pair once (`adb pair <hotspot-ip>:<pairing-port>`), then
    `adb connect <hotspot-ip>:<port>`.
 4. Optional: enable **Fixed IP** (always show `192.168.49.1` with hotspot,
-    `127.0.0.1` without) and/or
-   **Fixed port** (always use `5555` via a system_server TCP proxy, TLS
-    preserved end-to-end) on the Wireless Debugging screen. Fixed port works
-    without hotspot; Fixed IP needs no hotspot either (`127.0.0.1`) but shows
-    `192.168.49.1` when the hotspot is up; pairing still uses the one-time dynamic port.
+   `127.0.0.1` without) and/or **Fixed port** (always use `5555` via a
+   system_server TCP proxy, TLS preserved end-to-end) on the Wireless Debugging
+   screen. Fixed port works without hotspot; Fixed IP needs no hotspot either
+   (`127.0.0.1`) but shows `192.168.49.1` when the hotspot is up; pairing still
+   uses the one-time dynamic port.
 
 ## Building from source
 
